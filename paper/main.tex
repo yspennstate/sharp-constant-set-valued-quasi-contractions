@@ -75,12 +75,12 @@ where $d(x,B)=\inf_{b\in B}d(x,b)$ is the distance from a point to a set. The ma
 quasi-contraction with constant $k$} if $\Ha(F(x),F(y))\le k\,M(x,y)$ for all $x,y\in X$. Amini-Harandi proved in 2011
 that such a map on a complete metric space has a fixed point when $k<1/2$ \cite{AminiHarandi}; Rhoades wrote a note on
 that paper \cite{Rhoades}. Whether the same is true for every $k$ in $[1/2,1)$ is the question attributed to
-Amini-Harandi in \cite[Problem~1.3]{LuHeLi}. It was taken up in several directions: Haghi, Rezapour and Shahzad
-studied fixed points of multifunctions of quasi-contraction type \cite{Haghi}; Aydi, Bota, Karapınar and Mitrović proved the analogue of Amini-Harandi's
-theorem in $b$-metric spaces \cite{Aydi}; Pourrazi, Khojasteh, Javahernia and Khandani restated the question as an
-open problem and answered it under extra local conditions in $JS$-metric spaces \cite{Pourrazi}; Roldán López de Hierro,
-Khojasteh and Moradi gave a partial positive answer, adding a condition that is necessary and sufficient for a strict
-fixed point, a point $x$ with $F(x)=\{x\}$ \cite{Roldan}. Lu, He and Li proved
+Amini-Harandi in \cite[Problem~1.3]{LuHeLi}. It was taken up in several directions. Haghi, Rezapour and Shahzad
+studied fixed points of multifunctions of quasi-contraction type \cite{Haghi}. Aydi, Bota, Karapınar and Mitrović
+proved the analogue of Amini-Harandi's theorem in $b$-metric spaces \cite{Aydi}. Pourrazi, Khojasteh, Javahernia and
+Khandani restated the question as an open problem and answered it under extra local conditions in $JS$-metric spaces
+\cite{Pourrazi}. Roldán López de Hierro, Khojasteh and Moradi gave a partial positive answer: they add a condition that
+is necessary and sufficient for a strict fixed point, a point $x$ with $F(x)=\{x\}$ \cite{Roldan}. Lu, He and Li proved
 in 2022 that $k<3^{-1/3}\approx0.693$ suffices on every complete metric space, and wrote that the question was still
 open \cite[Problem~1.3, Theorem~3.3]{LuHeLi}.
 
@@ -660,8 +660,9 @@ We now put the results of Sections~\ref{sec:constant} to~\ref{sec:examples} toge
 
 \begin{proof}[Proof of Theorem~B]
 Part (1) is Theorem~\ref{thm:existence}. For part (2), if $1\le h\le\varphi$ then $R(h)=(1+2h)^{1/3}$ by
-Remark~\ref{rem:which}, and Proposition~\ref{prop:fourteen} gives a fourteen-point example; if $h\ge\varphi$ then
-$R(h)=(1+h)^{1/2}$, and Proposition~\ref{prop:eight} gives an eight-point example. In both, a quasi-contraction with
+Remark~\ref{rem:which}, and Proposition~\ref{prop:fourteen} gives a fourteen-point example without a fixed point; if
+$h\ge\varphi$ then $R(h)=(1+h)^{1/2}$, and Proposition~\ref{prop:eight} gives an eight-point example without a fixed
+point. In both, a quasi-contraction with
 constant $1/R(h)$ is also one with every larger constant, so the threshold of part (1) cannot be raised.
 \end{proof}
 
@@ -711,14 +712,16 @@ Codex agents (OpenAI, GPT-6.2) proposed the two examples, the threshold $1/R(h)$
 Theorem~\ref{thm:existence}. Claude Opus~5.5 (Anthropic) checked the proofs, wrote the verification script and wrote
 the paper. The author directed the work and is responsible for its content.
 
-The quasi-contraction condition is due to Ćirić~\cite{Ciric}; its set-valued form was studied by
-Amini-Harandi~\cite{AminiHarandi} (see also \cite{Rhoades}), with a partial positive answer to that question by
-Roldán López de Hierro, Khojasteh and Moradi~\cite{Roldan}; the existence theorem below $3^{-1/3}$ in metric spaces and the backward comparison
-used in its proof are due to Lu, He and Li~\cite{LuHeLi}; strong $b$-metric spaces are treated in the book of Kirk and Shahzad~\cite{KirkShahzad}. These results are theirs.
+The quasi-contraction condition is due to Ćirić~\cite{Ciric}. Its set-valued form was studied by
+Amini-Harandi~\cite{AminiHarandi} (see also \cite{Rhoades}), and Roldán López de Hierro, Khojasteh and
+Moradi~\cite{Roldan} gave a partial positive answer to the question whether every constant $k<1$ suffices. The
+existence theorem below $3^{-1/3}$ in metric spaces and the backward comparison used in its proof are due to Lu, He
+and Li~\cite{LuHeLi}. Strong $b$-metric spaces are treated in the book of Kirk and Shahzad~\cite{KirkShahzad}. These
+results are theirs.
 
 \section*{Data availability}
 The script \texttt{verify.py}, which checks the examples of Section~\ref{sec:examples}, is in the repository
-\url{https://github.com/yspennstate/sharp-constant-set-valued-quasi-contractions/tree/v1.0}.
+\url{https://github.com/yspennstate/sharp-constant-set-valued-quasi-contractions/tree/v1.1}.
 
 \appendix
 \section{Table of symbols}\label{app:symbols}
