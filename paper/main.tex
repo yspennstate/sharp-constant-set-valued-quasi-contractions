@@ -1,0 +1,827 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CB}{\operatorname{CB}}
+\newcommand{\Ha}{\mathcal{H}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[The sharp constant for set-valued quasi-contractions]{The sharp constant for set-valued quasi-contractions in
+metric and strong \texorpdfstring{$b$}{b}-metric spaces}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{47H10, 47H04, 54H25, 54E35}
+\keywords{set-valued quasi-contraction, fixed point, Hausdorff distance, strong $b$-metric space, sharp constant}
+
+\begin{abstract}
+A set-valued map $F$ with closed bounded values is a quasi-contraction with constant $k$ if the Hausdorff distance
+between $F(x)$ and $F(y)$ is at most $k$ times the largest of the five distances $d(x,y)$, $d(x,F(x))$, $d(y,F(y))$,
+$d(x,F(y))$ and $d(y,F(x))$. Amini-Harandi proved that such a map on a complete metric space has a fixed point when
+$k<1/2$, and whether every $k<1$ suffices was left open; Lu, He and Li extended the existence result to
+$k<3^{-1/3}$. We show
+that $3^{-1/3}$ is the exact threshold: on a metric space of fourteen points, built from the dihedral group of order
+fourteen, there is a quasi-contraction with constant $3^{-1/3}$ and no fixed point. For strong $b$-metric spaces with
+coefficient $h\ge1$, where $d(x,z)\le d(x,y)+h\,d(y,z)$, we prove that the exact threshold is
+$1/\max\{(1+h)^{1/2},(1+2h)^{1/3}\}$. This answers an open problem of Alsulami and Alarfaj, who proved existence for
+$k<1/(2h)$. Below the threshold a fixed point is the limit of a sequence of successive images from any starting point.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+This introduction states the question, the two answers (Theorems~A and~B), the idea behind both, and the plan of the
+paper.
+
+\subsection*{The question}
+Let $(X,d)$ be a metric space and let $\CB(X)$ be the family of nonempty closed bounded subsets of $X$, with the
+Hausdorff distance $\Ha$ (Definition~\ref{def:hausdorff}). A map $F\colon X\to\CB(X)$ assigns to each point a set; a
+\emph{fixed point} of $F$ is a point $x$ with $x\in F(x)$. Nadler proved in 1969 that $F$ has a fixed point when $X$ is
+complete and $\Ha(F(x),F(y))\le q\,d(x,y)$ for a fixed $q<1$ \cite[Theorem~5]{Nadler}.
+
+For single-valued maps, Ćirić \cite{Ciric} found a weaker condition that still forces a fixed point. A map
+$f\colon X\to X$ is a \emph{quasi-contraction} if, for some $k<1$ and all $x,y$,
+\[
+ d(f(x),f(y))\le k\max\{d(x,y),\,d(x,f(x)),\,d(y,f(y)),\,d(x,f(y)),\,d(y,f(x))\}.
+\]
+Ćirić proved that a quasi-contraction on a complete metric space has a unique fixed point, for every $k<1$. The right
+side compares the two images with five distances instead of one, so the condition allows maps that move some pairs of
+points apart.
+
+The set-valued form replaces each point $f(x)$ by the set $F(x)$, distances between points by distances from points
+to sets, and $d(f(x),f(y))$ by $\Ha(F(x),F(y))$. Write
+\begin{equation}\label{eq:M}
+ M(x,y)=\max\{d(x,y),\,d(x,F(x)),\,d(y,F(y)),\,d(x,F(y)),\,d(y,F(x))\},
+\end{equation}
+where $d(x,B)=\inf_{b\in B}d(x,b)$ is the distance from a point to a set. The map $F$ is a \emph{set-valued
+quasi-contraction with constant $k$} if $\Ha(F(x),F(y))\le k\,M(x,y)$ for all $x,y\in X$. Amini-Harandi proved in 2011
+that such a map on a complete metric space has a fixed point when $k<1/2$ \cite{AminiHarandi}; Rhoades wrote a note on
+that paper \cite{Rhoades}. Whether the same is true for every $k$ in $[1/2,1)$ is the question attributed to
+Amini-Harandi in \cite[Problem~1.3]{LuHeLi}. It was taken up in several directions: Haghi, Rezapour and Shahzad
+studied fixed points of multifunctions of quasi-contraction type \cite{Haghi}; Aydi, Bota, Karapınar and Mitrović proved the analogue of Amini-Harandi's
+theorem in $b$-metric spaces \cite{Aydi}; Pourrazi, Khojasteh, Javahernia and Khandani restated the question as an
+open problem and answered it under extra local conditions in $JS$-metric spaces \cite{Pourrazi}; Roldán López de Hierro,
+Khojasteh and Moradi gave a partial positive answer, adding a condition that is necessary and sufficient for a strict
+fixed point, a point $x$ with $F(x)=\{x\}$ \cite{Roldan}. Lu, He and Li proved
+in 2022 that $k<3^{-1/3}\approx0.693$ suffices on every complete metric space, and wrote that the question was still
+open \cite[Problem~1.3, Theorem~3.3]{LuHeLi}.
+
+We prove that the constant $3^{-1/3}$ of Lu, He and Li cannot be improved, so that Amini-Harandi's question has a
+negative answer for every $k\ge3^{-1/3}$, and we find the exact constant for strong $b$-metric spaces.
+
+\subsection*{The answer in metric spaces}
+Our first result closes the question.
+
+\begin{theoremA}
+On every complete metric space, every set-valued quasi-contraction with constant $k<3^{-1/3}$ has a fixed point
+(Lu, He and Li \cite{LuHeLi}). There is a metric space with fourteen points and a set-valued quasi-contraction on it
+with constant $k=3^{-1/3}$ and no fixed point. Hence the answer to Amini-Harandi's question is negative for every $k$
+in $[3^{-1/3},1)$ and positive for every $k$ in $[1/2,3^{-1/3})$.
+\end{theoremA}
+\noindent Theorem~A is proved in Section~\ref{sec:proofs}.
+
+In plain words: the five-term condition forces a fixed point when the images shrink by a factor smaller than
+$3^{-1/3}$, about $0.693$, and it does not when they shrink by exactly that factor. The example is described in
+Section~\ref{sec:examples}. Its points are the fourteen symmetries of a regular heptagon,
+and $F$ sends each symmetry $x$ to the five symmetries $xa$ with $a$ in a fixed set $A$. Because distances are
+invariant under multiplication on the left, the five-term condition only has to be checked for the fourteen pairs
+$(e,g)$, where $e$ is the identity; Table~\ref{tab:fourteen} lists them.
+
+\subsection*{Strong $b$-metric spaces}
+A \emph{strong $b$-metric} with coefficient $h\ge1$ is a symmetric function $d\colon X\times X\to[0,\infty)$ that
+vanishes exactly on the diagonal and satisfies
+\begin{equation}\label{eq:strong}
+ d(x,z)\le d(x,y)+h\,d(y,z)\qquad\text{for all }x,y,z\in X.
+\end{equation}
+These spaces are studied in the book of Kirk and Shahzad \cite{KirkShahzad}; for $h=1$ they are the metric
+spaces. The simplest one that is not a metric space has three points $a,b,c$ with $d(a,b)=d(b,c)=1$ and
+$d(a,c)=1+h$: inequality \eqref{eq:strong} holds for every ordering of the three points, with equality for
+$(x,y,z)=(a,b,c)$, while the triangle inequality fails when $h>1$. Inequality
+\eqref{eq:strong} is between the triangle inequality and the $b$-metric inequality $d(x,z)\le h\,[d(x,y)+d(y,z)]$ of
+Czerwik \cite{Czerwik}: only one of the two sides carries the coefficient. Alsulami and Alarfaj proved that a
+set-valued quasi-contraction on a complete strong $b$-metric space has a fixed point when $k<1/(2h)$, and asked for the
+optimal bound \cite[Theorem~7 and Open Problem~1]{Alsulami}. Since a strong $b$-metric is also a $b$-metric with the
+same coefficient, the theorem of Li, He and Lu for $b$-metric spaces \cite[Theorem~3.4]{LiHeLu} gives the larger range
+$k<(h+2h^2)^{-1/3}$ for $h\le1+\sqrt2$ and $k<1/h$ for $h>1+\sqrt2$. The answer is the following.
+
+\begin{theoremB}
+Let $h\ge1$ and put
+\begin{equation}\label{eq:R}
+ R(h)=\max\{(1+h)^{1/2},\,(1+2h)^{1/3}\}.
+\end{equation}
+\begin{enumerate}
+\item If $(X,d)$ is a complete strong $b$-metric space with coefficient $h$ and $F\colon X\to\CB(X)$ is a set-valued
+quasi-contraction with constant $k<1/R(h)$, then $F$ has a fixed point. Moreover, from every point $x_0$ there is a
+sequence $x_0,x_1,x_2,\dots$ with $x_{n+1}\in F(x_n)$ that converges to a fixed point.
+\item There is a strong $b$-metric space $X$ with coefficient $h$, with at most fourteen points, in which $h$ cannot be
+replaced by a smaller number, and a quasi-contraction with constant $1/R(h)$ and no fixed point.
+\end{enumerate}
+\end{theoremB}
+\noindent Theorem~B is proved in Section~\ref{sec:proofs}. In plain words: the constant $1/R(h)$ is the largest one
+for which the five-term condition forces a fixed point, and $R(h)$ is the factor by which a chain of steps can be
+longer than its steps, measured per step.
+
+The cube root is the larger term exactly when $h\le\varphi=(1+\sqrt5)/2$, since
+\begin{equation}\label{eq:phi}
+ (1+h)^3-(1+2h)^2=h(h^2-h-1).
+\end{equation}
+For $h\le\varphi$ the example in part (2) is the fourteen-point example of Theorem~A with its distances changed by an order-preserving map; for
+$h\ge\varphi$ it is a simpler example on the eight symmetries of a square. At $h=1$, Theorem~B is Theorem~A. Lemma~\ref
+{lem:compare} shows that $1/R(h)$ is larger than both earlier bounds for every $h>1$, so part (1) is new for $h>1$
+and part (2) is new for every $h\ge1$.
+
+\subsection*{The idea of the proof}
+The number $R(h)$ comes from a single estimate. If a chain of $j$ steps $x_0,x_1,\dots,x_j$ has every step
+$d(x_{i},x_{i+1})$ at most $P$, then \eqref{eq:strong} applied $j-1$ times gives
+\[
+ d(x_0,x_j)\le L_j\,P,\qquad L_j=1+(j-1)h,
+\]
+and $L_j\le R(h)^j$ for every $j$, with equality at $j=3$ when $h\le\varphi$ and at $j=2$ when $h\ge\varphi$
+(Lemma~\ref{lem:chain}). For $h=1$ this says that
+a chain of $j$ steps is at most $j$ steps long, and $j\le 3^{j/3}$ for every $j$, with equality at $j=3$. In the
+existence proof (Section~\ref{sec:existence}) we follow a sequence of successive images
+$x_{n+1}\in F(x_n)$ and compare $x_n$ with the points $x_{n-1},x_{n-2},\dots,x_{n-p}$ behind it; the distance from
+$x_n$ back to $x_{n-j}$ is a chain of $j$ steps and costs a factor $R^j$, which the factor $k^j$ from $j$ uses of the
+quasi-contraction condition pays for exactly when $kR<1$. The examples (Section~\ref{sec:examples}) are built so that
+every one of these chain estimates is attained: the lengths $1$, $R$, $R^2$ and $R^3$ all occur, and the five-term
+maximum $M$ is exactly $R$ times the Hausdorff distance on most pairs.
+
+\subsection*{Layout}
+Table~\ref{tab:map} is a map of the paper. A table of symbols, with the place where each symbol is defined, is in
+Appendix~\ref{app:symbols}, before the references.
+
+\begin{table}[ht]
+\centering
+\caption{Map of the paper: each section, its main results, and the part of Theorems~A and~B it proves.}\label{tab:map}
+\begin{tabular}{lp{0.62\textwidth}}
+\toprule
+Section & Content\\ \midrule
+\ref{sec:prelim} & definitions; four facts about strong $b$-metric spaces (Lemma~\ref{lem:facts})\\
+\ref{sec:constant} & the constant $R(h)$: chain bound (Lemma~\ref{lem:chain}), comparison with earlier bounds
+(Lemma~\ref{lem:compare})\\
+\ref{sec:existence} & existence below $1/R(h)$ (Theorem~\ref{thm:existence}), part (1) of Theorem~B\\
+\ref{sec:examples} & the eight-point and fourteen-point examples (Propositions~\ref{prop:eight}
+and~\ref{prop:fourteen}), part (2) of Theorem~B\\
+\ref{sec:proofs} & proofs of Theorems~A and~B from the results above\\
+\ref{sec:open} & open questions\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Notation and four facts}\label{sec:prelim}
+
+Throughout, $h\ge1$ and $(X,d)$ is a strong $b$-metric space with coefficient $h$, as in \eqref{eq:strong}. By symmetry
+of $d$, inequality \eqref{eq:strong} can also be used in the form $d(x,z)\le h\,d(x,y)+d(y,z)$: the coefficient may be
+put on either of the two distances on the right, but not on both at once.
+
+\begin{definition}[Convergence and closed sets]\label{def:topology}
+A sequence $(x_n)$ \emph{converges} to $x$ if $d(x_n,x)\to0$; it is \emph{Cauchy} if $d(x_n,x_m)\to0$ as
+$n,m\to\infty$; and $X$ is \emph{complete} if every Cauchy sequence converges. A set $B\subseteq X$ is \emph{closed}
+if it contains the limit of every convergent sequence of its points, and \emph{bounded} if
+$\sup_{b,b'\in B}d(b,b')<\infty$. We write $\CB(X)$ for the family of nonempty closed bounded subsets of $X$.
+\end{definition}
+
+The open balls $\{z:d(x,z)<r\}$ of a strong $b$-metric are open sets: if $d(x,y)<r$ and
+$d(y,z)<(r-d(x,y))/h$, then $d(x,z)<r$ by \eqref{eq:strong}. So the balls are a base of a topology in which convergence
+is the convergence of Definition~\ref{def:topology}, and closed sets in the sense above are the closed sets of that
+topology. A limit is unique: if $x_n\to x$ and $x_n\to y$, then
+$d(x,y)\le d(x,x_n)+h\,d(x_n,y)\to0$.
+
+\begin{definition}[Distance to a set, Hausdorff distance]\label{def:hausdorff}
+For $x\in X$ and nonempty $B\subseteq X$ put $d(x,B)=\inf_{b\in B}d(x,b)$. For $A,B\in\CB(X)$ the \emph{Hausdorff
+distance} is
+\[
+ \Ha(A,B)=\max\Bigl\{\sup_{a\in A}d(a,B),\ \sup_{b\in B}d(b,A)\Bigr\}.
+\]
+It is finite because $A$ and $B$ are bounded.
+\end{definition}
+
+\begin{definition}[Set-valued quasi-contraction]\label{def:quasi}
+Let $F\colon X\to\CB(X)$ and $k\ge0$. Define $M(x,y)$ by \eqref{eq:M}. The map $F$ is a \emph{set-valued
+quasi-contraction with constant $k$} if
+\begin{equation}\label{eq:quasi}
+ \Ha(F(x),F(y))\le k\,M(x,y)\qquad\text{for all }x,y\in X.
+\end{equation}
+The number $d(x,F(x))$ is the \emph{residual} of $F$ at $x$. A \emph{fixed point} is a point $x$ with $x\in F(x)$.
+\end{definition}
+
+For $h=1$ this is the condition studied by Amini-Harandi \cite{AminiHarandi} and by Lu, He and Li \cite[(1)]{LuHeLi}; for
+general $h$ it is the condition of Alsulami and Alarfaj \cite[Definition~5]{Alsulami}. The five distances in $M(x,y)$
+are, in order: the distance between the two points, the two residuals, and the two \emph{cross distances}
+$d(x,F(y))$ and $d(y,F(x))$.
+
+\begin{lemma}\label{lem:facts}
+Let $(X,d)$ be a strong $b$-metric space with coefficient $h$.
+\begin{enumerate}
+\item[(a)] For points $x_0,\dots,x_j$ with $j\ge1$,
+\[
+ d(x_0,x_j)\le d(x_0,x_1)+h\sum_{i=1}^{j-1}d(x_i,x_{i+1}).
+\]
+\item[(b)] For $x,z\in X$ and nonempty $B\subseteq X$, $|d(z,B)-d(x,B)|\le h\,d(x,z)$.
+\item[(c)] If $B$ is closed and $d(x,B)=0$, then $x\in B$.
+\item[(d)] If $A,B\in\CB(X)$ and $a\in A$, then $d(a,B)\le\Ha(A,B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $j=1$ there is nothing to prove. For $j\ge2$, \eqref{eq:strong} with $x=x_0$, $y=x_{j-1}$, $z=x_j$ gives
+$d(x_0,x_j)\le d(x_0,x_{j-1})+h\,d(x_{j-1},x_j)$, and induction on $j$ finishes the proof. The coefficient $h$ is
+placed each time on a single step, the last one; putting it on the long side instead would multiply the earlier steps
+by $h$ repeatedly.
+
+(b) For $b\in B$, symmetry and \eqref{eq:strong} give $d(z,b)=d(b,z)\le d(b,x)+h\,d(x,z)$. Taking the infimum over $b$
+gives $d(z,B)\le d(x,B)+h\,d(x,z)$; exchanging $x$ and $z$ gives the other inequality.
+
+(c) Choose $b_n\in B$ with $d(x,b_n)<1/n$. Then $b_n\to x$, and $x\in B$ because $B$ is closed.
+
+(d) This is the definition of $\Ha$.
+\end{proof}
+
+\section{The constant}\label{sec:constant}
+
+Write $R=R(h)$ for the number \eqref{eq:R} and $L_j=1+(j-1)h$ for $j\ge1$. By Lemma~\ref{lem:facts}(a), a chain of
+$j$ steps each at most $P$ has endpoints at distance at most $L_jP$. The definition of $R$ is the statement that
+$L_2=1+h\le R^2$ and $L_3=1+2h\le R^3$.
+
+\begin{lemma}\label{lem:chain}
+$L_j\le R^j$ for every $j\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $j=1$ this is $1\le R$, and for $j=2,3$ it is the definition of $R$. For $j\ge3$ the ratio
+$L_{j+1}/L_j=1+h/L_j$ decreases as $j$ grows, so it suffices to show $L_4/L_3\le R$; then
+$L_{j+1}=L_j\cdot(L_{j+1}/L_j)\le R^j\cdot R$ by induction. Since $L_3\le R^3$, it is enough that
+$L_4/L_3\le L_3^{1/3}$, that is, $L_4^3\le L_3^4$. Expanding,
+\[
+ (1+2h)^4-(1+3h)^3=16h^4+5h^3-3h^2-h=h\,(16h^3+5h^2-3h-1),
+\]
+which is positive for $h\ge1$ because $16h^3\ge 3h+1$ there.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+For every $h\ge1$ the threshold $1/R(h)$ is at least each of the earlier bounds $1/(2h)$ \cite{Alsulami} and
+$(h+2h^2)^{-1/3}$ for $h\le1+\sqrt2$, $1/h$ for $h>1+\sqrt2$ \cite{LiHeLu}. All these inequalities are strict for
+$h>1$. At $h=1$ the bound $(h+2h^2)^{-1/3}$ of Li, He and Lu equals $3^{-1/3}=1/R(1)$, which is the bound of Lu,
+He and Li \cite{LuHeLi} in metric spaces.
+\end{lemma}
+
+\begin{proof}
+We compare the reciprocals with $R$. First, $(1+2h)^{1/3}<2h$ because $1+2h<8h^3$, and $(1+h)^{1/2}<2h$ because
+$1+h<4h^2$; so $R<2h$.
+
+Second, $1+2h\le h+2h^2$ because the difference is $(2h+1)(h-1)\ge0$, so $(1+2h)^{1/3}\le(h+2h^2)^{1/3}$. Also
+$(1+h)^3< (h+2h^2)^2$: the difference is $w(h)=4h^4+3h^3-2h^2-3h-1$, with $w(1)=1$ and
+$w'(h)=16h^3+9h^2-4h-3>0$ for $h\ge1$. So $R\le(h+2h^2)^{1/3}$, strictly for $h>1$.
+
+Third, for $h>1+\sqrt2$ we have $h>\varphi$, so $R=(1+h)^{1/2}$ by \eqref{eq:phi}, and $(1+h)^{1/2}<h$ because
+$h^2-h-1>0$.
+\end{proof}
+
+\begin{remark}\label{rem:which}
+By \eqref{eq:phi}, $R=(1+2h)^{1/3}$ for $1\le h\le\varphi$ and $R=(1+h)^{1/2}$ for $h\ge\varphi$; at $h=\varphi$ both
+equal $\varphi$, since $1+\varphi=\varphi^2$ and $1+2\varphi=\varphi^3$. In the first range the three-step chain is
+the binding one, $L_3=R^3$, and in the second range the two-step chain is, $L_2=R^2$. The two examples of
+Section~\ref{sec:examples} correspond to the two ranges.
+\end{remark}
+
+\section{Existence below the threshold}\label{sec:existence}
+
+This section proves part (1) of Theorem~B. The proof follows one sequence of successive images and shows that its
+steps shrink geometrically.
+
+\begin{theorem}\label{thm:existence}
+Let $(X,d)$ be a complete strong $b$-metric space with coefficient $h\ge1$, and let $F\colon X\to\CB(X)$ be a
+set-valued quasi-contraction with constant $k<1/R(h)$. Then for every $x_0\in X$ there is a sequence $(x_n)$ with
+$x_{n+1}\in F(x_n)$ for all $n$ that either reaches a fixed point after finitely many steps or converges to a fixed
+point of $F$. In particular $F$ has a fixed point.
+\end{theorem}
+
+For $h=1$ this is the theorem of Lu, He and Li \cite[Theorem~3.3]{LuHeLi}; the proof below is a version of their
+backward comparison, organised around Lemma~\ref{lem:chain}. We write $R=R(h)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}]
+The proof has four steps. We choose each next point so that it nearly realises the residual (Step 1). The key
+estimate bounds each step by the largest of the $p$ steps before it, times a factor $\alpha<1$ (Step 2); this is where
+the chain bound of Lemma~\ref{lem:chain} and the hypothesis $k<1/R$ are used. The steps then decay geometrically, so
+the sequence is Cauchy (Step 3), and the five-term condition shows that the limit is a fixed point (Step 4).
+
+\emph{Step 1: the sequence.} Fix numbers $\beta$ and $p$ with
+\begin{equation}\label{eq:choice}
+ k<\beta<1/R,\qquad p\ge2\text{ an integer with }\beta^pR^{p+1}<1.
+\end{equation}
+Such a $p$ exists because $\beta^pR^{p+1}=(\beta R)^pR$ and $\beta R<1$. Put
+\[
+ \alpha=\max\{\beta R,\ \beta^pR^{p+1}\}<1.
+\]
+Choose $x_1\in F(x_0)$. Suppose $x_0,\dots,x_n$ have been chosen with $x_{i}\in F(x_{i-1})$ for $1\le i\le n$. If
+$d(x_n,F(x_n))=0$, then $x_n\in F(x_n)$ by Lemma~\ref{lem:facts}(c), we have reached a fixed point, and we stop.
+Otherwise $M(x_{n-1},x_n)\ge d(x_n,F(x_n))>0$. The first inequality below holds by Lemma~\ref{lem:facts}(d),
+since $x_n\in F(x_{n-1})$; the second is the quasi-contraction condition \eqref{eq:quasi}; the third holds because
+$k<\beta$ and $M(x_{n-1},x_n)>0$:
+\[
+ d(x_n,F(x_n))\le\Ha(F(x_{n-1}),F(x_n))\le k\,M(x_{n-1},x_n)<\beta\,M(x_{n-1},x_n).
+\]
+Since the infimum defining $d(x_n,F(x_n))$ is strictly below $\beta M(x_{n-1},x_n)$, we can choose
+$x_{n+1}\in F(x_n)$ with
+\begin{equation}\label{eq:step}
+ u_n:=d(x_n,x_{n+1})\le\beta\,M(x_{n-1},x_n).
+\end{equation}
+From now on assume the construction never stops, so that every residual $d(x_n,F(x_n))$ is positive. Then every step
+is positive too: $u_n\ge d(x_n,F(x_n))>0$. Note also $d(x_n,F(x_n))\le u_n$, because $x_{n+1}\in F(x_n)$.
+
+\emph{Step 2: a step is controlled by the $p$ steps before it.} Fix $n\ge p$ and put
+\[
+ P=\max\{u_{n-1},u_{n-2},\dots,u_{n-p}\},\qquad t_j=d(x_{n-j},F(x_n))\quad(1\le j\le p).
+\]
+The number $t_j$ is the distance from the point $j$ steps behind $x_n$ to the set $F(x_n)$. We show
+\begin{align}
+ u_n&\le\beta\max\{P,\ u_n,\ t_1\},\label{eq:first}\\
+ t_j&\le\beta\max\{R^{j+1}P,\ u_n,\ t_{j+1}\}\qquad(1\le j\le p-1),\label{eq:middle}\\
+ t_p&\le R^{p+1}\max\{P,\ u_n\}.\label{eq:last}
+\end{align}
+
+For \eqref{eq:first}, apply \eqref{eq:step} and bound the five terms of $M(x_{n-1},x_n)$: $d(x_{n-1},x_n)=u_{n-1}\le
+P$; the residual at $x_{n-1}$ is at most $u_{n-1}\le P$; the residual at $x_n$ is at most $u_n$; the cross distance
+$d(x_{n-1},F(x_n))$ is $t_1$; and the other cross distance $d(x_n,F(x_{n-1}))$ is $0$ because $x_n\in F(x_{n-1})$.
+
+For \eqref{eq:middle}, let $1\le j\le p-1$. The point $x_{n-j}$ lies in $F(x_{n-j-1})$, so by
+Lemma~\ref{lem:facts}(d) and \eqref{eq:quasi},
+\[
+ t_j=d(x_{n-j},F(x_n))\le\Ha(F(x_{n-j-1}),F(x_n))\le k\,M(x_{n-j-1},x_n)\le\beta\,M(x_{n-j-1},x_n).
+\]
+We bound the five terms of $M(x_{n-j-1},x_n)$. The distance $d(x_{n-j-1},x_n)$ is the length of a chain of $j+1$
+steps $u_{n-j-1},\dots,u_{n-1}$, each at most $P$ (here $j+1\le p$ is used), so it is at most
+$L_{j+1}P\le R^{j+1}P$ by Lemmas~\ref{lem:facts}(a) and~\ref{lem:chain}. The residual at $x_{n-j-1}$ is at most
+$u_{n-j-1}\le P$, and the residual at $x_n$ is at most $u_n$. The cross distance $d(x_{n-j-1},F(x_n))$ is $t_{j+1}$.
+The other cross distance $d(x_n,F(x_{n-j-1}))$ is at most $d(x_n,x_{n-j})$, because $x_{n-j}\in F(x_{n-j-1})$; this
+is a chain of $j$ steps, so it is at most $R^jP\le R^{j+1}P$.
+
+For \eqref{eq:last}, use the point $x_{n+1}\in F(x_n)$: $t_p\le d(x_{n-p},x_{n+1})$, and $x_{n-p},\dots,x_{n+1}$ is a
+chain of $p+1$ steps, each at most $\max\{P,u_n\}$, so Lemmas~\ref{lem:facts}(a) and~\ref{lem:chain} give
+\eqref{eq:last}.
+
+Now substitute. We claim that for $1\le m\le p$,
+\begin{equation}\label{eq:induct}
+ u_n\le\max\Bigl\{\max_{1\le j\le m}(\beta R)^jP,\ \beta u_n,\ \beta^m t_m\Bigr\}.
+\end{equation}
+For $m=1$ this is \eqref{eq:first}, since $\beta P\le\beta RP$. If \eqref{eq:induct} holds for some $m\le p-1$, then
+\eqref{eq:middle} with $j=m$ gives
+$\beta^mt_m\le\max\{(\beta R)^{m+1}P,\ \beta^{m+1}u_n,\ \beta^{m+1}t_{m+1}\}$, and $\beta^{m+1}u_n\le\beta u_n$; this is
+\eqref{eq:induct} for $m+1$. Take $m=p$ and insert \eqref{eq:last}. Since $\beta R<1$, every power $(\beta R)^j$ is at
+most $\beta R$, and $\beta\le\beta R$, so
+\[
+ u_n\le\max\{\beta R\,P,\ \beta R\,u_n,\ \beta^pR^{p+1}\max\{P,u_n\}\}\le\alpha\max\{P,u_n\}.
+\]
+If the maximum on the right were $u_n$, we would get $u_n\le\alpha u_n$ with $\alpha<1$, contradicting $u_n>0$.
+Hence
+\begin{equation}\label{eq:sliding}
+ u_n\le\alpha\max\{u_{n-1},\dots,u_{n-p}\}\qquad\text{for every }n\ge p.
+\end{equation}
+
+\emph{Step 3: the steps decay geometrically.} Group the steps into blocks of $p$, and let
+$b_m=\max\{u_i:mp\le i<(m+1)p\}$ be the largest step in block $m$. Let $m\ge1$ and take the indices $i$ of block $m$ in
+increasing order. For the first of them, the $p$ indices $i-1,\dots,i-p$ all lie in block $m-1$, so
+\eqref{eq:sliding} gives $u_i\le\alpha b_{m-1}$. For each later $i$ in block $m$, the indices $i-1,\dots,i-p$ lie in
+block $m-1$ or are earlier indices of block $m$, whose steps are already known to be at most
+$\alpha b_{m-1}\le b_{m-1}$; again $u_i\le\alpha b_{m-1}$. Hence $b_m\le\alpha b_{m-1}$, so $b_m\le\alpha^mb_0$ and
+\[
+ \sum_{i\ge0}u_i\le p\sum_{m\ge0}b_m\le\frac{p\,b_0}{1-\alpha}<\infty.
+\]
+For $n<m$, Lemma~\ref{lem:facts}(a) gives $d(x_n,x_m)\le u_n+h\sum_{i=n+1}^{m-1}u_i\le h\sum_{i\ge n}u_i$, which
+tends to $0$ as $n\to\infty$. So $(x_n)$ is Cauchy, and it converges to some $x\in X$ because $X$ is complete.
+
+\emph{Step 4: the limit is a fixed point.} Put $r=d(x,F(x))$. By Lemma~\ref{lem:facts}(d), $x_{n+1}\in F(x_n)$ and
+\eqref{eq:quasi},
+\begin{equation}\label{eq:limit}
+ d(x_{n+1},F(x))\le\Ha(F(x_n),F(x))\le k\,M(x_n,x).
+\end{equation}
+By Lemma~\ref{lem:facts}(b), the left side is at least $r-h\,d(x_{n+1},x)$, which tends to $r$. On the right, the five
+terms of $M(x_n,x)$ are bounded as follows: $d(x_n,x)\to0$; the residual at $x_n$ is at most $u_n\to0$; the residual
+at $x$ is $r$; the cross distance $d(x_n,F(x))$ is at most $r+h\,d(x_n,x)$ by Lemma~\ref{lem:facts}(b); and the other
+cross distance $d(x,F(x_n))$ is at most $d(x,x_{n+1})\to0$, because $x_{n+1}\in F(x_n)$. So
+$\limsup_n M(x_n,x)\le r$, and letting $n\to\infty$ in \eqref{eq:limit} gives $r\le kr$. Since $k<1$, $r=0$, and
+$x\in F(x)$ by Lemma~\ref{lem:facts}(c).
+\end{proof}
+
+\begin{remark}\label{rem:where}
+The hypothesis $k<1/R$ enters only through \eqref{eq:choice}, and inside Step 2 only through the factor $R^{j+1}$ that
+Lemma~\ref{lem:chain} attaches to a chain of $j+1$ steps. Step 4 uses only $k<1$. The examples of the next section
+show that the threshold cannot be raised: at $k=1/R$ the conclusion fails.
+\end{remark}
+
+\section{The examples}\label{sec:examples}
+
+This section proves part (2) of Theorem~B. Both examples are finite groups with a distance invariant under left
+multiplication, and the map sends each point $x$ to a translate $xA$ of one fixed set. Invariance reduces the
+quasi-contraction condition on all pairs of points to one inequality for each group element.
+
+\subsection{Invariant distances on a group}
+All the examples live on a finite group $G$ with identity $e$. Let $\ell\colon G\to[0,\infty)$ be a \emph{length},
+that is, a function with $\ell(g)=0$ exactly when $g=e$ and $\ell(g^{-1})=\ell(g)$ for all $g$. Define
+\begin{equation}\label{eq:invariant}
+ d(x,y)=\ell(x^{-1}y),\qquad F(x)=xA=\{xa:a\in A\},
+\end{equation}
+where $A\subseteq G$ is a fixed nonempty set not containing $e$. On a finite set every subset is closed and bounded and
+every Cauchy sequence is eventually constant, so $X=G$ is complete and $F$ takes values in $\CB(G)$.
+
+\begin{lemma}\label{lem:group}
+\begin{enumerate}
+\item[(a)] $d$ is symmetric and vanishes exactly on the diagonal. It satisfies \eqref{eq:strong} if and only if
+$\ell(ab)\le\ell(a)+h\,\ell(b)$ for all $a,b\in G$.
+\item[(b)] $F$ has no fixed point, and its residual at every point equals $\varepsilon=\min_{a\in A}\ell(a)$.
+\item[(c)] For $x,y\in G$ put $g=x^{-1}y$ and $\delta(g)=d(g,A)$. Then
+\[
+ \Ha(F(x),F(y))=\Ha(A,gA),\qquad M(x,y)=\max\{\ell(g),\ \varepsilon,\ \delta(g),\ \delta(g^{-1})\}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Left multiplication by any $z\in G$ preserves $d$, since $(zx)^{-1}(zy)=x^{-1}y$, and it maps $F(x)=xA$ onto
+$F(zx)=zxA$.
+
+(a) Symmetry follows from $\ell(g^{-1})=\ell(g)$. Given $x,y,z$, put $a=x^{-1}y$ and $b=y^{-1}z$; then $ab=x^{-1}z$,
+and \eqref{eq:strong} reads $\ell(ab)\le\ell(a)+h\,\ell(b)$. Every pair $a,b$ arises this way.
+
+(b) $x\in xA$ would mean $e\in A$. The residual at $x$ is $d(x,xA)=d(e,A)=\min_{a\in A}\ell(a)$, by left
+multiplication with $x^{-1}$.
+
+(c) Multiplying on the left by $x^{-1}$ sends $x,y,F(x),F(y)$ to $e,g,A,gA$ and preserves every distance. Hence
+$\Ha(F(x),F(y))=\Ha(A,gA)$, and the five terms of $M(x,y)$ become $d(e,g)=\ell(g)$, the two residuals, both equal to
+$\varepsilon$, $d(e,gA)$ and $d(g,A)=\delta(g)$. Finally $d(e,gA)=d(g^{-1},A)=\delta(g^{-1})$, by left multiplication with
+$g^{-1}$.
+\end{proof}
+
+So the condition \eqref{eq:quasi} with constant $k$ holds for all pairs if and only if, for every $g\in G$,
+\begin{equation}\label{eq:reduced}
+ \Ha(A,gA)\le k\max\{\ell(g),\ \varepsilon,\ \delta(g),\ \delta(g^{-1})\}.
+\end{equation}
+This is a check over $|G|$ elements instead of $|G|^2$ pairs. We write $M(e,g)$ for the right-hand maximum.
+
+We use the dihedral group $D_m$ of order $2m$, the symmetries of a regular $m$-gon. Its elements are the rotations
+$\rho_i$ and the reflections $\sigma_i$, for $i\in\mathbb{Z}/m$, with
+\[
+ \rho_i\rho_j=\rho_{i+j},\qquad \rho_i\sigma_j=\sigma_{i+j},\qquad \sigma_i\rho_j=\sigma_{i-j},\qquad
+ \sigma_i\sigma_j=\rho_{i-j}.
+\]
+The identity is $e=\rho_0$, the inverse of $\rho_i$ is $\rho_{-i}$, and every reflection is its own inverse.
+
+\subsection{Eight points: the square-root range}\label{subsec:eight}
+The first example works for every $h\ge1$ and gives the constant $(1+h)^{-1/2}$, which is the threshold when
+$h\ge\varphi$.
+
+\begin{example}\label{ex:eight}
+Let $h\ge1$ and $R=(1+h)^{1/2}$. On $D_4$ (the eight symmetries of a square) put
+\[
+ \ell(e)=0,\qquad \ell(\rho_1)=\ell(\rho_3)=1,\qquad \ell(\sigma_0)=R,
+\]
+and $\ell(g)=R^2=1+h$ for the four other elements $\rho_2,\sigma_1,\sigma_2,\sigma_3$. Let
+$A=\{\sigma_0,\rho_1,\sigma_2,\sigma_3\}$, with $d$ and $F$ as in \eqref{eq:invariant}.
+\end{example}
+
+\begin{proposition}\label{prop:eight}
+In Example~\ref{ex:eight}, $d$ is a strong $b$-metric with coefficient $h$, and $h$ cannot be replaced by any smaller
+number. The map $F$ is a set-valued quasi-contraction with constant $1/R=(1+h)^{-1/2}$, its residual is $1$ at every
+point, and it has no fixed point.
+\end{proposition}
+
+\begin{proof}
+The length is symmetric: $\rho_1$ and $\rho_3$ are inverse to each other and have the same length, and reflections
+are their own inverses. For \eqref{eq:strong} we use Lemma~\ref{lem:group}(a). If $a=e$ or $b=e$ the inequality is
+trivial (when $a=e$ it reads $\ell(b)\le h\ell(b)$). Otherwise $\ell(a),\ell(b)\ge1$, so
+$\ell(a)+h\,\ell(b)\ge1+h$, which is the largest value of $\ell$. The pair $a=b=\rho_1$ gives $ab=\rho_2$ and
+$\ell(\rho_2)=1+h=\ell(\rho_1)+h\,\ell(\rho_1)$, so no smaller coefficient works.
+
+The values $0<1<R<R^2$ are distinct and in the same order for every $h\ge1$. The quantities $\varepsilon$, $\delta(g)$,
+$\Ha(A,gA)$ and $M(e,g)$ are obtained from the values of $\ell$ by taking minima and maxima only, so the entry of each
+of them is the same symbol for every $h$. They are listed in Table~\ref{tab:eight}; each entry is a minimum or a maximum
+over at most sixteen products in $D_4$. In particular $\varepsilon=\ell(\rho_1)=1$. In every row
+$\Ha(A,gA)$ and $M(e,g)$ are either $0$ and $1$ or two consecutive terms of $1,R,R^2$, so
+$\Ha(A,gA)\le M(e,g)/R$, with equality in all rows except $g=e$. By \eqref{eq:reduced}, $F$ is a quasi-contraction
+with constant $1/R$. By Lemma~\ref{lem:group}(b) it has no fixed point and its residual is $1$ everywhere.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The eight-point example (Example~\ref{ex:eight}): for each element $g$, its length, its distance to
+$A$, the Hausdorff distance between $A$ and $gA$, and the five-term maximum. Here $R=(1+h)^{1/2}$.}\label{tab:eight}
+\begin{tabular}{lcccc}
+\toprule
+$g$ & $\ell(g)$ & $\delta(g)$ & $\Ha(A,gA)$ & $M(e,g)$\\ \midrule
+$\rho_0=e$ & $0$ & $1$ & $0$ & $1$\\
+$\rho_1$ & $1$ & $0$ & $1$ & $R$\\
+$\rho_2$ & $R^2$ & $1$ & $R$ & $R^2$\\
+$\rho_3$ & $1$ & $R$ & $1$ & $R$\\
+$\sigma_0$ & $R$ & $0$ & $1$ & $R$\\
+$\sigma_1$ & $R^2$ & $1$ & $R$ & $R^2$\\
+$\sigma_2$ & $R^2$ & $0$ & $R$ & $R^2$\\
+$\sigma_3$ & $R^2$ & $0$ & $R$ & $R^2$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+To see how one row is computed, take $g=\rho_3$. Then $gA=\{\sigma_3,\rho_0,\sigma_1,\sigma_2\}$. The distance
+$\delta(\rho_3)=d(\rho_3,A)$ is the least of the lengths $\ell(\rho_3^{-1}a)=\ell(\rho_1a)$ for $a\in A$, namely
+$\ell(\sigma_1)=\ell(\rho_2)=\ell(\sigma_3)=R^2$ and $\ell(\rho_1\sigma_3)=\ell(\sigma_0)=R$; so $\delta(\rho_3)=R$. On
+the other hand $\delta(\rho_3^{-1})=\delta(\rho_1)=0$, since $\rho_1\in A$. Each point of $A$ is within distance $1$ of $gA$,
+and each point of $gA$ is within distance $1$ of $A$ (for instance $d(\rho_0,A)=\varepsilon=1$), while $A\ne gA$ and
+$1$ is the smallest nonzero length; so $\Ha(A,gA)=1$. The five-term maximum is $M(e,\rho_3)=\max\{1,1,R,0\}=R$, and
+the row reads $\Ha=1=M/R$.
+
+\subsection{Fourteen points: the cube-root range and the metric case}\label{subsec:fourteen}
+
+For $h=1$ the square-root example gives only the constant $2^{-1/2}\approx0.707$, which is larger than $3^{-1/3}$.
+To reach $3^{-1/3}$ we need a space in which a three-step chain is as long as $L_3=1+2h$ while the ratio $M/\Ha$ stays
+at $R$. This needs more room.
+
+\begin{example}\label{ex:fourteen}
+Let $1\le h\le\varphi$ and $R=(1+2h)^{1/3}$, so that $R^3=1+2h$. On $D_7$ (the fourteen symmetries of a regular
+heptagon) define the length $\ell$ by Table~\ref{tab:fourteen}: it takes the seven values
+\begin{equation}\label{eq:seven}
+ 0,\quad 1,\quad R,\quad L_2=1+h,\quad R^2,\quad U=R+h,\quad L_3=1+2h,
+\end{equation}
+with $\ell(\rho_{\pm1})=1$, $\ell(\sigma_0)=R$, $\ell(\rho_{\pm2})=L_2$, $\ell(\sigma_1)=R^2$, $\ell(\sigma_6)=U$ and
+$\ell=L_3$ on the remaining six elements $\rho_{\pm3}$, $\sigma_2,\sigma_3,\sigma_4,\sigma_5$. Let
+$A=\{\rho_1,\rho_2,\sigma_0,\sigma_4,\sigma_6\}$, with $d$ and $F$ as in \eqref{eq:invariant}.
+\end{example}
+
+For $h=1$ the seven values are $0,1,3^{1/3},2,3^{2/3},1+3^{1/3},3$, and $\ell(g)$ is then the length of the shortest
+word for $g$ in the generators $\rho_{\pm1}$ (weight $1$), $\sigma_0$ (weight $3^{1/3}$) and $\sigma_1$ (weight
+$3^{2/3}$), capped at $3$. For example $\rho_2=\rho_1\rho_1$ has length $2$ and $\sigma_6=\rho_{-1}\sigma_0$ has length
+$1+3^{1/3}$. So for $h=1$ the distance $d$ is a path metric on the Cayley graph of $D_7$ with these weighted generators,
+truncated at $3$; for general $h$ the values are replaced, in order, by the values \eqref{eq:seven}.
+
+\begin{lemma}\label{lem:order}
+For $1\le h\le\varphi$ the seven values \eqref{eq:seven} satisfy $0<1<R\le L_2\le R^2\le U\le L_3$.
+\end{lemma}
+
+\begin{proof}
+We check the six inequalities from left to right. The first, $0<1$, is clear. Next, $1<R$ since $1+2h>1$, and $R\le L_2$ since
+$(1+h)^3\ge1+2h$. The inequality $L_2\le R^2$ means $(1+h)^3\le(1+2h)^2$, which by \eqref{eq:phi}
+holds exactly for $h\le\varphi$. The inequality $R^2\le U$ means $R^2-R\le h=(R^3-1)/2$, that is,
+$R^3-2R^2+2R-1=(R-1)(R^2-R+1)\ge0$, which holds since $R\ge1$. Finally, $U\le L_3$ means $R\le1+h$, which is $R\le L_2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The fourteen-point example (Example~\ref{ex:fourteen}), with the same four columns as
+Table~\ref{tab:eight}. The values $R,L_2,U,L_3$ are those of \eqref{eq:seven}; at $h=1$ they are $3^{1/3}$, $2$,
+$1+3^{1/3}$ and $3$.}
+\label{tab:fourteen}
+\begin{tabular}{lcccc}
+\toprule
+$g$ & $\ell(g)$ & $\delta(g)$ & $\Ha(A,gA)$ & $M(e,g)$\\ \midrule
+$\rho_0=e$ & $0$ & $1$ & $0$ & $1$\\
+$\rho_1$ & $1$ & $0$ & $1$ & $R$\\
+$\rho_2$ & $L_2$ & $0$ & $R$ & $R^2$\\
+$\rho_3$ & $L_3$ & $1$ & $R^2$ & $L_3$\\
+$\rho_4$ & $L_3$ & $R$ & $R^2$ & $L_3$\\
+$\rho_5$ & $L_2$ & $R^2$ & $R$ & $R^2$\\
+$\rho_6$ & $1$ & $R$ & $1$ & $R$\\
+$\sigma_0$ & $R$ & $0$ & $1$ & $R$\\
+$\sigma_1$ & $R^2$ & $1$ & $R$ & $R^2$\\
+$\sigma_2$ & $L_3$ & $R$ & $R^2$ & $L_3$\\
+$\sigma_3$ & $L_3$ & $1$ & $R$ & $L_3$\\
+$\sigma_4$ & $L_3$ & $0$ & $R^2$ & $L_3$\\
+$\sigma_5$ & $L_3$ & $1$ & $R^2$ & $L_3$\\
+$\sigma_6$ & $U$ & $0$ & $R$ & $U$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:fourteen}
+Let $1\le h\le\varphi$. In Example~\ref{ex:fourteen}, $d$ is a strong $b$-metric with coefficient $h$, and $h$ cannot
+be replaced by any smaller number. The map $F$ is a set-valued quasi-contraction with constant $1/R=(1+2h)^{-1/3}$, its
+residual is $1$ at every point, and it has no fixed point. For $h=1$, $d$ is a metric and the constant is $3^{-1/3}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The length.} Each rotation $\rho_i$ has the same length as its inverse $\rho_{-i}$, and reflections are their
+own inverses, so $\ell$ is a length.
+
+\emph{The strong triangle inequality.} By Lemma~\ref{lem:group}(a) we must show $\ell(ab)\le\ell(a)+h\,\ell(b)$ for
+all $a,b$. If $a=e$ or $b=e$ this is trivial, so let $a,b\ne e$; then $\ell(a),\ell(b)\ge1$. If one of
+$\ell(a),\ell(b)$ is at least $L_2$, then $\ell(a)+h\,\ell(b)$ is at least $L_2+h=L_3$ or at least $1+hL_2=1+h+h^2\ge L_3$, and
+$L_3$ is the largest value of $\ell$. It remains to treat $a,b$ in $\{\rho_1,\rho_6,\sigma_0\}$, the elements of length
+below $L_2$. Two rotations multiply to $e$ or to $\rho_{\pm2}$, of length $L_2=1+h\le1+h\cdot1$. The product
+$\sigma_0\sigma_0$ is $e$. A mixed product of $\sigma_0$ and $\rho_{\pm1}$ is $\sigma_1$ or $\sigma_6$, of length
+$R^2$ or $U$, which are at most $U=R+h$ by Lemma~\ref{lem:order}; and $R+h$ is the smaller of the two bounds
+$1+hR$ and $R+h$ for the lengths $\{1,R\}$, because $(1+hR)-(R+h)=(h-1)(R-1)\ge0$. The pair $a=b=\rho_1$ gives
+$\ell(\rho_2)=1+h=\ell(\rho_1)+h\,\ell(\rho_1)$, so no smaller coefficient works.
+
+\emph{The table.} Let $\tau$ be the map that sends the seven values $0,1,3^{1/3},2,3^{2/3},1+3^{1/3},3$ of the case
+$h=1$, in this order, to the values \eqref{eq:seven}. It is nondecreasing by Lemma~\ref{lem:order} (it need not be injective: at $h=\varphi$ it sends both $2$ and $3^{2/3}$
+to $\varphi^2$, and only monotonicity is used below), and the length for
+general $h$ is $\tau$ applied to the length for $h=1$. The quantities $\varepsilon$, $\delta(g)$, $\Ha(A,gA)$ and $M(e,g)$
+are obtained from distances by minima and maxima only, and a nondecreasing map commutes with minima and maxima. So
+Table~\ref{tab:fourteen} for general $h$ is $\tau$ applied to the table for $h=1$, which is a finite computation in
+$D_7$ (each entry is a minimum or maximum over at most $25$ products). In particular $\varepsilon=1$.
+
+\emph{The ratio.} Six pairs $(\Ha(A,gA),M(e,g))$ occur in Table~\ref{tab:fourteen}:
+\[
+ (0,1),\quad(1,R),\quad(R,R^2),\quad(R^2,R^3),\quad(R,L_3),\quad(R,U).
+\]
+In the second, third and fourth, $\Ha=M/R$ exactly (recall $L_3=R^3$). In the fifth, $R\le L_3/R=R^2$. In the sixth,
+$R\le U/R$ means $R^2\le U$, which is Lemma~\ref{lem:order}. So \eqref{eq:reduced} holds with $k=1/R$, and $F$ is a
+quasi-contraction with constant $1/R$. By Lemma~\ref{lem:group}(b) it has no fixed point and its residual is $1$
+everywhere. For $h=1$, \eqref{eq:strong} is the triangle inequality, so $d$ is a metric. This proves the
+proposition.
+\end{proof}
+
+\begin{remark}\label{rem:attained}
+In both examples the quasi-contraction condition \eqref{eq:reduced} holds with equality in most rows: in seven of
+the eight rows of Table~\ref{tab:eight} and in eleven of the fourteen rows of Table~\ref{tab:fourteen}. In
+Example~\ref{ex:fourteen} the pairs $(1,R)$, $(R,R^2)$ and $(R^2,R^3)$ all occur, so the ratio $1/R$ is reached at
+three different scales; this matches the proof of Theorem~\ref{thm:existence}, where chains of one, two and three steps
+are all needed. The script accompanying this paper recomputes both tables from
+the group multiplication, rebuilds the metric of Example~\ref{ex:fourteen} at $h=1$ as a shortest-path metric in exact
+arithmetic in $\mathbb{Q}(3^{1/3})$, and checks \eqref{eq:strong} and \eqref{eq:quasi} on all triples and pairs for
+a grid of values of $h$.
+\end{remark}
+
+\section{Proofs of the main theorems}\label{sec:proofs}
+
+We now put the results of Sections~\ref{sec:constant} to~\ref{sec:examples} together.
+
+\begin{proof}[Proof of Theorem~B]
+Part (1) is Theorem~\ref{thm:existence}. For part (2), if $1\le h\le\varphi$ then $R(h)=(1+2h)^{1/3}$ by
+Remark~\ref{rem:which}, and Proposition~\ref{prop:fourteen} gives a fourteen-point example; if $h\ge\varphi$ then
+$R(h)=(1+h)^{1/2}$, and Proposition~\ref{prop:eight} gives an eight-point example. In both, a quasi-contraction with
+constant $1/R(h)$ is also one with every larger constant, so the threshold of part (1) cannot be raised.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+For $h=1$ we have $R(1)=3^{1/3}$. Existence for $k<3^{-1/3}$ is Theorem~\ref{thm:existence} with $h=1$, which is the
+theorem of Lu, He and Li \cite[Theorem~3.3]{LuHeLi}. The example is Proposition~\ref{prop:fourteen} with $h=1$: a
+fourteen-point metric space and a quasi-contraction with constant $3^{-1/3}$, hence with every constant
+$k\in[3^{-1/3},1)$, without a fixed point.
+\end{proof}
+
+\section{Open questions}\label{sec:open}
+
+Three questions remain open.
+
+\emph{Ordinary $b$-metric spaces.} For the $b$-metric inequality $d(x,z)\le s\,[d(x,y)+d(y,z)]$ Li, He and Lu proved
+existence for $k<(s+2s^2)^{-1/3}$ when $s\le1+\sqrt2$ and for $k<1/s$ when $s>1+\sqrt2$ \cite[Theorem~3.4]{LiHeLu}.
+Their bound agrees with ours at $s=1$. The examples of Section~\ref{sec:examples} are strong $b$-metric spaces, so
+they show only that no bound above $1/R(s)$ holds in all $b$-metric spaces with coefficient $s$. The exact threshold
+for $b$-metric spaces is not known.
+
+\emph{Size of the examples.} The smallest metric space carrying a set-valued quasi-contraction with constant
+$3^{-1/3}$ and no fixed point is not known; Example~\ref{ex:fourteen} has fourteen points.
+
+\emph{Convex values.} It is not known whether convexity of the values, or of the space, raises the threshold in normed
+spaces. The examples of Section~\ref{sec:examples} are finite and have no linear structure.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work.
+For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI, GPT-6.2) proposed the two examples, the threshold $1/R(h)$ and the proof of
+Theorem~\ref{thm:existence}. Claude Opus~5.5 (Anthropic) checked the proofs, wrote the verification script and wrote
+the paper. The author directed the work and is responsible for its content.
+
+The quasi-contraction condition is due to Ćirić~\cite{Ciric}; its set-valued form was studied by
+Amini-Harandi~\cite{AminiHarandi} (see also \cite{Rhoades}), with a partial positive answer to that question by
+Roldán López de Hierro, Khojasteh and Moradi~\cite{Roldan}; the existence theorem below $3^{-1/3}$ in metric spaces and the backward comparison
+used in its proof are due to Lu, He and Li~\cite{LuHeLi}; strong $b$-metric spaces are treated in the book of Kirk and Shahzad~\cite{KirkShahzad}. These results are theirs.
+
+\section*{Data availability}
+The script \texttt{verify.py}, which checks the examples of Section~\ref{sec:examples}, is in the repository
+\url{https://github.com/yspennstate/sharp-constant-set-valued-quasi-contractions/tree/v1.0}.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and, in parentheses, the place where it is defined. Several of them, among
+them $h$, $\CB(X)$, $\Ha$ and $k$, are first used informally in the Introduction, before their definitions in
+Section~\ref{sec:prelim}.
+
+\smallskip
+\begin{longtable}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+\endhead
+$X$, $d$ & the space and its distance, a metric or a strong $b$-metric (Section~\ref{sec:intro}, \eqref{eq:strong})\\
+$h$ & coefficient of a strong $b$-metric, $h\ge1$ (equation \eqref{eq:strong})\\
+$\CB(X)$ & nonempty closed bounded subsets of $X$ (Definition~\ref{def:topology})\\
+$d(x,B)$ & distance from a point to a set (Definition~\ref{def:hausdorff})\\
+$\Ha(A,B)$ & Hausdorff distance (Definition~\ref{def:hausdorff})\\
+$F$ & a set-valued map $X\to\CB(X)$ (Definition~\ref{def:quasi}; in Section~\ref{sec:examples}, $F(x)=xA$)\\
+$M(x,y)$ & the five-term maximum (equation \eqref{eq:M})\\
+$k$ & constant of a quasi-contraction (Definition~\ref{def:quasi})\\
+$f$, $q$ & a single-valued map and a Nadler contraction constant (Section~\ref{sec:intro})\\
+$s$ & coefficient of an ordinary $b$-metric (Section~\ref{sec:intro}, Section~\ref{sec:open})\\
+$R=R(h)$ & $\max\{(1+h)^{1/2},(1+2h)^{1/3}\}$ (equation \eqref{eq:R})\\
+$\varphi$ & $(1+\sqrt5)/2$ (equation \eqref{eq:phi})\\
+$L_j$ & $1+(j-1)h$, the chain constant (Section~\ref{sec:constant})\\
+$w(h)$ & $4h^4+3h^3-2h^2-3h-1$ (proof of Lemma~\ref{lem:compare})\\
+$P$ & bound on the steps of a chain (Section~\ref{sec:intro}); in Section~\ref{sec:existence} the largest of
+$u_{n-1},\dots,u_{n-p}$\\
+$x_n$, $u_n$ & the sequence of successive images and its steps $d(x_n,x_{n+1})$ (equation \eqref{eq:step})\\
+$\beta$, $p$, $\alpha$ & auxiliary constants (equation \eqref{eq:choice})\\
+$t_j$ & $d(x_{n-j},F(x_n))$ (Step 2 of the proof of Theorem~\ref{thm:existence})\\
+$b_m$ & largest step in block $m$ (Step 3 of that proof)\\
+$x$, $r$ & the limit of $(x_n)$ and its residual $d(x,F(x))$ (Step 4 of that proof)\\
+$G$, $e$ & a finite group and its identity (Section~\ref{sec:examples})\\
+$\ell$ & a length on $G$ (Section~\ref{sec:examples})\\
+$A$ & the fixed set with $F(x)=xA$ (equation \eqref{eq:invariant})\\
+$\varepsilon$ & $\min_{a\in A}\ell(a)$, the common residual (Lemma~\ref{lem:group})\\
+$g$, $\delta(g)$ & $x^{-1}y$ and $d(g,A)$ (Lemma~\ref{lem:group})\\
+$a,b,c$ & the three points of the example after \eqref{eq:strong} (Section~\ref{sec:intro})\\
+$a,b$ & group elements in the proof of Lemma~\ref{lem:group} and Propositions~\ref{prop:eight} and~\ref{prop:fourteen}\\
+$D_m$, $\rho_i$, $\sigma_i$ & dihedral group of order $2m$, its rotations and reflections (Section~\ref{sec:examples})\\
+$U$ & $R+h$ (equation \eqref{eq:seven})\\
+$\tau$ & the order-preserving map from the values at $h=1$ to the values \eqref{eq:seven} (proof of
+Proposition~\ref{prop:fourteen})\\
+$\mathbb{Q}(3^{1/3})$ & the field of numbers $a+b\,3^{1/3}+c\,3^{2/3}$ with $a,b,c$ rational, in which the metric of
+Example~\ref{ex:fourteen} at $h=1$ is checked exactly (Remark~\ref{rem:attained})\\ \bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{AminiHarandi} A.~Amini-Harandi, Fixed point theory for set-valued quasi-contraction maps in metric spaces,
+\emph{Appl. Math. Lett.} \textbf{24} (2011), no.~11, 1791--1794. \url{https://doi.org/10.1016/j.aml.2011.04.033}
+
+\bibitem{Alsulami} S.~M.~Alsulami and T.~A.~Alarfaj, Fixed-point results for Ćirić contraction mappings in strong
+$b$-metric spaces, \emph{Axioms} \textbf{15} (2026), no.~6, 463. \url{https://doi.org/10.3390/axioms15060463}
+
+\bibitem{Aydi} H.~Aydi, M.-F.~Bota, E.~Karapınar and S.~Mitrović, A fixed point theorem for set-valued
+quasi-contractions in $b$-metric spaces, \emph{Fixed Point Theory Appl.} \textbf{2012} (2012), 88.
+\url{https://doi.org/10.1186/1687-1812-2012-88}
+
+\bibitem{Ciric} Lj.~B.~Ćirić, A generalization of Banach's contraction principle, \emph{Proc. Amer. Math. Soc.}
+\textbf{45} (1974), no.~2, 267--273. \url{https://doi.org/10.1090/S0002-9939-1974-0356011-2}
+
+\bibitem{Czerwik} S.~Czerwik, Contraction mappings in $b$-metric spaces, \emph{Acta Mathematica et Informatica
+Universitatis Ostraviensis} \textbf{1} (1993), no.~1, 5--11.
+
+\bibitem{Haghi} R.~H.~Haghi, Sh.~Rezapour and N.~Shahzad, On fixed points of quasi-contraction type multifunctions,
+\emph{Appl. Math. Lett.} \textbf{25} (2012), no.~5, 843--846. \url{https://doi.org/10.1016/j.aml.2011.10.029}
+
+\bibitem{KirkShahzad} W.~Kirk and N.~Shahzad, \emph{Fixed Point Theory in Distance Spaces}, Springer, Cham, 2014.
+\url{https://doi.org/10.1007/978-3-319-10927-5}
+
+\bibitem{LiHeLu} S.-F.~Li, F.~He and S.-M.~Lu, Several new fixed point results for multi-valued quasi-contractions in
+$b$-metric spaces, \emph{Fixed Point Theory} \textbf{26} (2025), no.~1, 197--216.
+\url{https://doi.org/10.24193/fpt-ro.2025.1.12}
+
+\bibitem{LuHeLi} N.~Lu, F.~He and S.-F.~Li, Fixed point theorem for question of set-valued quasi-contraction,
+\emph{Filomat} \textbf{36} (2022), no.~19, 6777--6790. \url{https://doi.org/10.2298/FIL2219777L}
+
+\bibitem{Nadler} S.~B.~Nadler, Jr., Multi-valued contraction mappings, \emph{Pacific J. Math.} \textbf{30} (1969),
+no.~2, 475--488. \url{https://doi.org/10.2140/pjm.1969.30.475}
+
+\bibitem{Pourrazi} S.~Pourrazi, F.~Khojasteh, M.~Javahernia and H.~Khandani, An affirmative answer to
+quasi-contraction's open problem under some local constraints in $JS$-metric spaces, \emph{Math. Model. Anal.}
+\textbf{24} (2019), no.~3, 445--456. \url{https://doi.org/10.3846/mma.2019.027}
+
+\bibitem{Rhoades} B.~E.~Rhoades, Notes on the paper ``Fixed point theory for set-valued quasi-contraction maps in
+metric spaces'' by A.~Amini-Harandi, \emph{Appl. Math. Lett.} \textbf{25} (2012), no.~10, 1578.
+\url{https://doi.org/10.1016/j.aml.2011.12.035}
+
+\bibitem{Roldan} A.~F.~Roldán López de Hierro, F.~Khojasteh and S.~Moradi, On quasi-contractive multivalued mappings'
+open problem in complete metric spaces, \emph{Math. Methods Appl. Sci.} \textbf{41} (2018), no.~17, 7147--7157.
+\url{https://doi.org/10.1002/mma.4729}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+\end{document}
