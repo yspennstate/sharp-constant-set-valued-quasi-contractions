@@ -1,5 +1,7 @@
 # The sharp constant for set-valued quasi-contractions in metric and strong b-metric spaces
 
+Zenodo: [doi:10.5281/zenodo.24645928](https://doi.org/10.5281/zenodo.24645928) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 A set-valued map F with closed bounded values is a quasi-contraction with constant k if the Hausdorff distance
